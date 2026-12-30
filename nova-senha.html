@@ -240,15 +240,15 @@ a:hover {
 
         if (recuperacao.erro) {
             mensagem.textContent =
-                "A ligação de recuperação expirou ou não é válida. Solicita uma nova ligação.";
+                "A ligação expirou ou não é válida. Solicita um novo email de acesso à RNO.";
             mensagem.style.color = "#b42318";
             form.style.display = "none";
         } else if (
             !recuperacao.accessToken ||
-            recuperacao.tipo !== "recovery"
+            !["recovery", "invite"].includes(recuperacao.tipo)
         ) {
             mensagem.textContent =
-                "Abre esta página através da ligação recebida no email de recuperação.";
+                "Abre esta página através da ligação recebida no email da RNO.";
             mensagem.style.color = "#b42318";
             form.style.display = "none";
         }
@@ -271,9 +271,9 @@ a:hover {
             }
 
             if (!recuperacao.accessToken ||
-                recuperacao.tipo !== "recovery") {
+                !["recovery", "invite"].includes(recuperacao.tipo)) {
                 mensagem.textContent =
-                    "A ligação não é válida. Solicita uma nova recuperação.";
+                    "A ligação não é válida. Solicita um novo email de acesso à RNO.";
                 mensagem.style.color = "#b42318";
                 return;
             }
